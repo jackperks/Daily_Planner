@@ -332,7 +332,7 @@
       const pips=MEDD_KEYS.map(function(m){return '<div class="medd-pip '+meddStrengthClass(o.meddpicc[m.key].strength)+'"></div>';}).join('');
       const prods=(o.products||[]).map(function(p){return '<span class="product-tag">'+p+'</span>';}).join('');
       list.innerHTML+='<div class="opp-card" onclick="openPanel(\''+o.id+'\')">'+
-        '<div class="opp-card-top"><div class="opp-name-block"><div class="opp-name">'+(o.opp_name||'Untitled')+'</div><div class="opp-account">'+(o.account_name||'')+'</div></div>'+
+        '<div class="opp-card-top"><div class="opp-name-block"><div class="opp-name">'+(o.account_name||'Untitled')+'</div><div class="opp-account">'+(o.opp_name||'')+'</div></div>'+
         '<span class="opp-stage-badge">'+(o.stage||'Discovery')+'</span></div>'+
         '<div class="opp-glance">'+
         '<div class="glance-item"><span class="glance-label">Value</span><span class="glance-val money">'+(o.deal_size||'—')+'</span></div>'+
@@ -357,7 +357,7 @@
       closedOpps.forEach(function(o){
         const badge=o.status==='won'?'<span class="closed-badge won">Closed Won</span>':'<span class="closed-badge lost">Closed Lost</span>';
         const reason=o.status==='lost'&&o.lost_reason?'<div class="lost-reason">'+o.lost_reason+'</div>':'';
-        closedList.innerHTML+='<div class="closed-card" onclick="openPanel(\''+o.id+'\')"><div class="opp-name-block"><div class="opp-name">'+(o.opp_name||'Untitled')+'</div><div class="opp-account">'+(o.account_name||'')+'</div>'+reason+'</div>'+badge+'</div>';
+        closedList.innerHTML+='<div class="closed-card" onclick="openPanel(\''+o.id+'\')"><div class="opp-name-block"><div class="opp-name">'+(o.account_name||'Untitled')+'</div><div class="opp-account">'+(o.opp_name||'')+'</div>'+reason+'</div>'+badge+'</div>';
       });
     } else {
       closedSection.style.display='none';
